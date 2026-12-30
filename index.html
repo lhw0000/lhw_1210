@@ -32,6 +32,13 @@ small{font-size:.875rem}
 .contact{border-top:1px solid var(--line)}
 .contact p{margin-bottom:18px;overflow-wrap:anywhere}
 footer{padding-block:24px;color:var(--mute)}
+header{position:relative;overflow:hidden;background:#050a1a;color:#fff;border-radius:10px;margin-top:20px;padding:72px clamp(20px,5vw,56px)}
+header p{color:#c3d0ee}
+header canvas{position:absolute;inset:0;width:100%;height:100%}
+header>:not(canvas){position:relative;text-shadow:0 1px 8px #050a1a}
+header .btn{background:#1f4fd8;border-color:#8fb0ff;color:#fff;margin:0 8px 8px 0}
+#boost{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#boost[aria-pressed="true"]{background:#fff;color:#050a1a;text-shadow:none}
 </style>
 </head>
 <body>
@@ -41,9 +48,11 @@ footer{padding-block:24px;color:var(--mute)}
 </nav>
 <main class="wrap">
   <header>
+    <canvas id="space" aria-hidden="true"></canvas>
     <h1>用 Python 把資料變成好用的工具</h1>
     <p>我製作文件問答、資料查詢與自動化通知等應用，讓重複的查找工作變簡單。</p>
     <a class="btn" href="#works">看作品</a>
+    <button type="button" class="btn" id="boost" aria-pressed="false">按住加速</button>
   </header>
 
   <section id="about">
@@ -96,6 +105,70 @@ document.getElementById('copy').addEventListener('click', async () => {
   }
 });
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// 光速穿越
+const canvas = document.getElementById('space');
+const ctx = canvas.getContext('2d');
+const hero = canvas.parentElement;
+const boost = document.getElementById('boost');
+const idle = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.06;
+const FAST = 1.6;
+let w, h, speed = idle, pressed = false, last = performance.now();
+
+const newStar = (z = 1) => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z });
+const stars = Array.from({ length: 350 }, () => newStar(Math.random() * 0.95 + 0.05));
+
+new ResizeObserver(() => {
+  const ratio = window.devicePixelRatio || 1;
+  w = hero.clientWidth;
+  h = hero.clientHeight;
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}).observe(hero);
+
+function setPressed(value) {
+  pressed = value;
+  boost.setAttribute('aria-pressed', value);
+}
+hero.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.target.closest('a')) return;
+  // 觸控時只有按鈕會加速，避免影響捲動頁面
+  if (e.pointerType === 'touch' && e.target !== boost) return;
+  if (e.pointerType === 'mouse') e.preventDefault();
+  setPressed(true);
+});
+['pointerup', 'pointercancel', 'blur'].forEach(type => addEventListener(type, () => setPressed(false)));
+boost.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setPressed(true); }
+});
+boost.addEventListener('keyup', () => setPressed(false));
+boost.addEventListener('blur', () => setPressed(false));
+boost.addEventListener('contextmenu', e => e.preventDefault());
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  // 按下時快速加速，放開後慢慢減速
+  speed += ((pressed ? FAST : idle) - speed) * (1 - Math.exp(-dt * (pressed ? 2.5 : 1.5)));
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineCap = 'round';
+  const cx = w / 2, cy = h / 2;
+  for (const star of stars) {
+    star.z -= speed * dt;
+    if (star.z <= 0.05) Object.assign(star, newStar());
+    const tail = Math.min(1, star.z + speed * 0.14 + 0.003);
+    const x = cx + star.x / star.z * cx, y = cy + star.y / star.z * cy;
+    ctx.strokeStyle = `rgba(175, 205, 255, ${Math.min(1, (1 - star.z) * 1.4)})`;
+    ctx.lineWidth = (1 - star.z) * 2.2 + 0.3;
+    ctx.beginPath();
+    ctx.moveTo(cx + star.x / tail * cx, cy + star.y / tail * cy);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
