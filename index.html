@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的名字｜作品集</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#53627c;--line:#c9d3e0;--accent:#1f4fd8;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101828;--card:#1a2438;--ink:#e8eef8;--mute:#a5b3cb;--line:#32405c;--accent:#8fb0ff;--on:#0c1730}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:18px;border-bottom:1px solid var(--line)}
+nav a{margin-left:18px;text-decoration:none}
+header{padding-block:72px}
+h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.25;max-width:14em;text-wrap:balance}
+header p{max-width:34em;margin:20px 0 28px;color:var(--mute);font-size:1.1rem}
+.btn{display:inline-block;border:1px solid var(--accent);border-radius:6px;padding:8px 18px;background:var(--accent);color:var(--on);font:inherit;cursor:pointer;text-decoration:none}
+section{padding-block:40px}
+h2{font-size:1.6rem;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{background:none;color:var(--ink);border-color:var(--line)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:22px}
+article[hidden]{display:none}
+article p{color:var(--mute);margin:8px 0 14px}
+small{font-size:.875rem}
+.contact{border-top:1px solid var(--line)}
+.contact p{margin-bottom:18px;overflow-wrap:anywhere}
+footer{padding-block:24px;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <strong>你的名字</strong>
+  <span><a href="#about">關於我</a><a href="#works">作品</a><a href="#contact">聯絡</a></span>
+</nav>
+<main class="wrap">
+  <header>
+    <h1>用 Python 把資料變成好用的工具</h1>
+    <p>我製作文件問答、資料查詢與自動化通知等應用，讓重複的查找工作變簡單。</p>
+    <a class="btn" href="#works">看作品</a>
+  </header>
+
+  <section id="about">
+    <h2>關於我</h2>
+    <p>嗨，我是［你的名字］。這裡請填寫你的背景、目前身分，以及想找的機會。</p>
+    <p>常用工具：Python、Gradio、Streamlit、CustomTkinter、ChromaDB。</p>
+  </section>
+
+  <section id="works">
+    <h2>作品</h2>
+    <div class="filters" role="group" aria-label="作品分類">
+      <button class="btn" data-f="all" aria-pressed="true">全部</button>
+      <button class="btn" data-f="ai" aria-pressed="false">AI 與機器學習</button>
+      <button class="btn" data-f="data" aria-pressed="false">資料應用</button>
+      <button class="btn" data-f="auto" aria-pressed="false">自動化</button>
+    </div>
+    <div class="grid">
+      <article data-c="ai"><h3>RAG 文件問答</h3><p>上傳 PDF 或 DOCX，以多種檢索策略回答文件內容。</p><small>Gradio、ChromaDB、Groq</small></article>
+      <article data-c="data"><h3>PChome 與 MOMO 比價</h3><p>輸入關鍵字與頁數，用圖表比較兩個平台的價格。</p><small>Python、Streamlit</small></article>
+      <article data-c="data"><h3>公開資料查詢器</h3><p>載入證交所公開資料 CSV，搜尋需要的紀錄。</p><small>Python、Gradio</small></article>
+      <article data-c="auto"><h3>試算表轉 Telegram</h3><p>挑選 Google Sheet 欄位與筆數，排版後推送到 Telegram。</p><small>Python、CustomTkinter</small></article>
+      <article data-c="ai"><h3>PCB 測試墊 K-Means</h3><p>用電路板像素資料示範 K-Means 分群。</p><small>Python、Jupyter Notebook</small></article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>聯絡我</h2>
+    <p>Email：<a id="mail" href="mailto:you@example.com">you@example.com</a><br>
+    GitHub：<a href="https://github.com/" target="_blank" rel="noopener">github.com/你的帳號</a></p>
+    <button class="btn" id="copy">複製 Email</button>
+    <span id="status" role="status"></span>
+  </section>
+</main>
+<footer class="wrap">© <span id="year"></span> 你的名字</footer>
+<script>
+const filters = document.querySelectorAll('[data-f]');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.querySelectorAll('article').forEach(card => {
+    card.hidden = button.dataset.f !== 'all' && card.dataset.c !== button.dataset.f;
+  });
+}));
+document.getElementById('copy').addEventListener('click', async () => {
+  const status = document.getElementById('status');
+  try {
+    await navigator.clipboard.writeText(document.getElementById('mail').textContent);
+    status.textContent = '已複製';
+  } catch {
+    status.textContent = '無法自動複製，請手動選取 Email';
+  }
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
