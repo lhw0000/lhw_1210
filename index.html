@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> 你的名字｜作品集</title>
+<title>你的名字｜作品集</title>
 <style>
 :root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#53627c;--line:#c9d3e0;--accent:#1f4fd8;--on:#fff}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101828;--card:#1a2438;--ink:#e8eef8;--mute:#a5b3cb;--line:#32405c;--accent:#8fb0ff;--on:#0c1730}}
@@ -25,9 +25,14 @@ h2{font-size:1.6rem;margin-bottom:16px}
 .filters button{background:none;color:var(--ink);border-color:var(--line)}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
-article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:22px}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:22px;display:flex;flex-direction:column}
 article[hidden]{display:none}
-article p{color:var(--mute);margin:8px 0 14px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.badge{flex-shrink:0;font-size:.75rem;line-height:1.2;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+article p{color:var(--mute);margin:8px 0 14px;flex:1}
+.card-foot{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-link{font-size:.875rem;text-decoration:none;white-space:nowrap}
+.card-link:hover{text-decoration:underline}
 small{font-size:.875rem}
 .contact{border-top:1px solid var(--line)}
 .contact p{margin-bottom:18px;overflow-wrap:anywhere}
@@ -43,68 +48,237 @@ header .btn{background:#1f4fd8;border-color:#8fb0ff;color:#fff;margin:0 8px 8px 
 </head>
 <body>
 <nav class="wrap">
-  <strong>你的名字</strong>
+  <strong id="brand-name">你的名字</strong>
   <span><a href="#about">關於我</a><a href="#works">作品</a><a href="#contact">聯絡</a></span>
 </nav>
 <main class="wrap">
   <header>
     <canvas id="space" aria-hidden="true"></canvas>
-    <h1>用 Python 把資料變成好用的工具</h1>
-    <p>我製作文件問答、資料查詢與自動化通知等應用，讓重複的查找工作變簡單。</p>
-    <a class="btn" href="#works">看作品</a>
+    <h1 id="hero-title">用 Python 把資料變成好用的工具</h1>
+    <p id="hero-subtitle">我製作文件問答、資料查詢與自動化通知等應用，讓重複的查找工作變簡單。</p>
+    <a class="btn" id="hero-cta" href="#works">看作品</a>
     <button type="button" class="btn" id="boost" aria-pressed="false">按住加速</button>
   </header>
 
   <section id="about">
-    <h2>關於我</h2>
-    <p>嗨，我是［你的名字］。這裡請填寫你的背景、目前身分，以及想找的機會。</p>
-    <p>常用工具：Python、Gradio、Streamlit、CustomTkinter、ChromaDB。</p>
+    <h2 id="about-heading">關於我</h2>
+    <p id="about-intro">嗨，我是［你的名字］。這裡請填寫你的背景、目前身分，以及想找的機會。</p>
+    <p>常用工具：<span id="about-tools">Python、Gradio、Streamlit、CustomTkinter、ChromaDB</span>。</p>
   </section>
 
   <section id="works">
-    <h2>作品</h2>
-    <div class="filters" role="group" aria-label="作品分類">
-      <button class="btn" data-f="all" aria-pressed="true">全部</button>
-      <button class="btn" data-f="ai" aria-pressed="false">AI 與機器學習</button>
-      <button class="btn" data-f="data" aria-pressed="false">資料應用</button>
-      <button class="btn" data-f="auto" aria-pressed="false">自動化</button>
+    <h2 id="works-heading">作品</h2>
+    <div class="filters" id="filters" role="group" aria-label="作品分類">
+      <button type="button" class="btn" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" class="btn" data-f="ai" aria-pressed="false">AI 與機器學習</button>
+      <button type="button" class="btn" data-f="data" aria-pressed="false">資料應用</button>
+      <button type="button" class="btn" data-f="auto" aria-pressed="false">自動化</button>
     </div>
-    <div class="grid">
-      <article data-c="ai"><h3>RAG 文件問答</h3><p>上傳 PDF 或 DOCX，以多種檢索策略回答文件內容。</p><small>Gradio、ChromaDB、Groq</small></article>
-      <article data-c="data"><h3>PChome 與 MOMO 比價</h3><p>輸入關鍵字與頁數，用圖表比較兩個平台的價格。</p><small>Python、Streamlit</small></article>
-      <article data-c="data"><h3>公開資料查詢器</h3><p>載入證交所公開資料 CSV，搜尋需要的紀錄。</p><small>Python、Gradio</small></article>
-      <article data-c="auto"><h3>試算表轉 Telegram</h3><p>挑選 Google Sheet 欄位與筆數，排版後推送到 Telegram。</p><small>Python、CustomTkinter</small></article>
-      <article data-c="ai"><h3>PCB 測試墊 K-Means</h3><p>用電路板像素資料示範 K-Means 分群。</p><small>Python、Jupyter Notebook</small></article>
+    <div class="grid" id="works-grid">
+      <article data-c="ai"><div class="card-head"><h3>RAG 文件問答</h3></div><p>上傳 PDF 或 DOCX，以多種檢索策略回答文件內容。</p><div class="card-foot"><small>Gradio、ChromaDB、Groq</small></div></article>
+      <article data-c="data"><div class="card-head"><h3>PChome 與 MOMO 比價</h3></div><p>輸入關鍵字與頁數，用圖表比較兩個平台的價格。</p><div class="card-foot"><small>Python、Streamlit</small></div></article>
+      <article data-c="data"><div class="card-head"><h3>公開資料查詢器</h3></div><p>載入證交所公開資料 CSV，搜尋需要的紀錄。</p><div class="card-foot"><small>Python、Gradio</small></div></article>
+      <article data-c="auto"><div class="card-head"><h3>試算表轉 Telegram</h3></div><p>挑選 Google Sheet 欄位與筆數，排版後推送到 Telegram。</p><div class="card-foot"><small>Python、CustomTkinter</small></div></article>
+      <article data-c="ai"><div class="card-head"><h3>PCB 測試墊 K-Means</h3></div><p>用電路板像素資料示範 K-Means 分群。</p><div class="card-foot"><small>Python、Jupyter Notebook</small></div></article>
     </div>
   </section>
 
   <section id="contact" class="contact">
-    <h2>聯絡我</h2>
+    <h2 id="contact-heading">聯絡我</h2>
     <p>Email：<a id="mail" href="mailto:you@example.com">you@example.com</a><br>
-    GitHub：<a href="https://github.com/" target="_blank" rel="noopener">github.com/你的帳號</a></p>
-    <button class="btn" id="copy">複製 Email</button>
+    GitHub：<a id="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/你的帳號</a></p>
+    <button type="button" class="btn" id="copy">複製 Email</button>
     <span id="status" role="status"></span>
   </section>
 </main>
-<footer class="wrap">© <span id="year"></span> 你的名字</footer>
+<footer class="wrap">© <span id="year"></span> <span id="footer-name">你的名字</span></footer>
 <script>
-const filters = document.querySelectorAll('[data-f]');
-filters.forEach(button => button.addEventListener('click', () => {
-  filters.forEach(b => b.setAttribute('aria-pressed', b === button));
-  document.querySelectorAll('article').forEach(card => {
-    card.hidden = button.dataset.f !== 'all' && card.dataset.c !== button.dataset.f;
+// Google Sheet 後台設定：部署 apps-script/Code.gs 為網頁應用程式後，將取得的 /exec 網址貼到下方
+const CMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyqJS1eaPze2o_62GDWh7bPkqAQdGQf9QgDg8cxJ7VYj3-mKmdSJNI52RPVCWudhBkjcg/exec';
+const CMS_CACHE_KEY = 'lhw_1210_cms_cache_v1';
+const CMS_TIMEOUT_MS = 6000;
+
+let activeFilter = 'all';
+
+function applyFilter(filterCode) {
+  activeFilter = filterCode || 'all';
+  const buttons = document.querySelectorAll('#filters [data-f]');
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === activeFilter));
+  document.querySelectorAll('#works-grid article').forEach(card => {
+    card.hidden = activeFilter !== 'all' && card.dataset.c !== activeFilter;
   });
-}));
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const button = e.target.closest('button[data-f]');
+  if (!button) return;
+  applyFilter(button.dataset.f);
+});
+
 document.getElementById('copy').addEventListener('click', async () => {
   const status = document.getElementById('status');
   try {
-    await navigator.clipboard.writeText(document.getElementById('mail').textContent);
+    await navigator.clipboard.writeText(document.getElementById('mail').textContent.trim());
     status.textContent = '已複製';
   } catch {
     status.textContent = '無法自動複製，請手動選取 Email';
   }
 });
 document.getElementById('year').textContent = new Date().getFullYear();
+
+function safeHttpUrl(value) {
+  if (!value) return '';
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function setText(id, value) {
+  if (typeof value === 'string' && value.trim() !== '') {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value.trim();
+  }
+}
+
+function renderCms(data) {
+  if (!data || typeof data !== 'object') return;
+
+  const s = data.settings || {};
+  if (s.site_title && s.site_title.trim() !== '') {
+    document.title = s.site_title.trim();
+  }
+  setText('brand-name', s.brand_name);
+  setText('hero-title', s.hero_title);
+  setText('hero-subtitle', s.hero_subtitle);
+  setText('hero-cta', s.hero_cta_text);
+  setText('boost', s.hero_boost_text);
+  setText('about-heading', s.about_heading);
+  setText('about-intro', s.about_intro);
+  setText('about-tools', s.about_tools);
+  setText('works-heading', s.works_heading);
+  setText('contact-heading', s.contact_heading);
+  setText('footer-name', s.footer_name || s.brand_name);
+
+  if (s.contact_email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contact_email.trim())) {
+    const email = s.contact_email.trim();
+    const mailEl = document.getElementById('mail');
+    mailEl.textContent = email;
+    mailEl.href = `mailto:${email}`;
+  }
+
+  const githubEl = document.getElementById('github-link');
+  const githubUrl = safeHttpUrl(s.contact_github_url);
+  if (githubUrl) githubEl.href = githubUrl;
+  setText('github-link', s.contact_github_label);
+
+  if (Array.isArray(data.categories) && data.categories.length > 0) {
+    const filtersEl = document.getElementById('filters');
+    const frag = document.createDocumentFragment();
+    data.categories.forEach(cat => {
+      if (!cat || !cat.code || !cat.name) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn';
+      btn.dataset.f = String(cat.code);
+      btn.textContent = String(cat.name);
+      btn.setAttribute('aria-pressed', 'false');
+      frag.appendChild(btn);
+    });
+    if (frag.childNodes.length > 0) {
+      filtersEl.replaceChildren(frag);
+      if (!data.categories.some(c => String(c.code) === activeFilter)) {
+        activeFilter = data.categories.some(c => c.code === 'all')
+          ? 'all'
+          : String(data.categories[0].code);
+      }
+    }
+  }
+
+  if (Array.isArray(data.projects)) {
+    const gridEl = document.getElementById('works-grid');
+    const frag = document.createDocumentFragment();
+    data.projects.forEach(proj => {
+      if (!proj || !proj.title) return;
+      const article = document.createElement('article');
+      article.dataset.c = String(proj.category || '');
+
+      const head = document.createElement('div');
+      head.className = 'card-head';
+      const h3 = document.createElement('h3');
+      h3.textContent = String(proj.title);
+      head.appendChild(h3);
+
+      if (proj.featured) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '精選';
+        head.appendChild(badge);
+      }
+
+      const p = document.createElement('p');
+      p.textContent = String(proj.summary || '');
+
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
+      const tags = document.createElement('small');
+      tags.textContent = String(proj.tags || '');
+      foot.appendChild(tags);
+
+      const url = safeHttpUrl(proj.url);
+      if (url) {
+        const link = document.createElement('a');
+        link.className = 'card-link';
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '查看專案 →';
+        foot.appendChild(link);
+      }
+
+      article.append(head, p, foot);
+      frag.appendChild(article);
+    });
+    gridEl.replaceChildren(frag);
+  }
+
+  applyFilter(activeFilter);
+}
+
+async function loadCms() {
+  if (!safeHttpUrl(CMS_ENDPOINT)) return;
+
+  // 先用本機快取快速渲染，避免畫面閃爍
+  try {
+    const cached = localStorage.getItem(CMS_CACHE_KEY);
+    if (cached) renderCms(JSON.parse(cached));
+  } catch {
+    // 略過無效快取
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CMS_TIMEOUT_MS);
+  try {
+    const res = await fetch(CMS_ENDPOINT, { signal: controller.signal, cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    if (!payload || payload.ok === false) return;
+    renderCms(payload);
+    try {
+      localStorage.setItem(CMS_CACHE_KEY, JSON.stringify(payload));
+    } catch {
+      // 忽略空間不足等例外
+    }
+  } catch {
+    // 若後台暫時無法連線，保留靜態內容或快取作為備援
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+loadCms();
 
 // 光速穿越
 const canvas = document.getElementById('space');
